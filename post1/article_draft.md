@@ -40,17 +40,18 @@ Open items for the author (not for publication):
 
 ## Where Did the Bumps Go?
 
-On a cloudy day the snow loses its shape before it loses its brightness. The trees and the piste markers stay sharp, but a slope that looked obviously bumpy in the sun becomes a grey field in which I cannot tell a bump from a dip.
+Last December i was snowboarding in the Austrian Alps. Good snow, but not so much sunshine. I had the experience many skiers have: at a certain moment he depth perception disappears, and while the snow i  perfectly visible you lose the ability to estimate distances. This reminded me of the math behind this effect, which is already visible for one lens. So, in this post we ask what can a single lens can reveal about the shape of a surface. When can we see this shape, and when not?
 
-Shadows do most of the work in sunlight. They show where the surface turns away from the light. Changing focus does not help. At skiing distances, adjusting focus tells us very little about the bumps. So I want to ask a narrower question: what can a single lens reveal about the shape of a surface? Suppose we could change the focus of a perfect lens and take as many pictures as we liked. Could we locate a perfectly featureless surface that way?
+Human depth vision depends to a large extend on seeing with two eyes, so the effect for one lens does not completely describe what happens on a ski slope. The fact that certain depth information is fundamenallu inaccessible remains valid however, and one should understand the single lens case before exploring the more complex binocular system.
 
-To remove the sunlight from the problem, replace reflected light with fluorescence. A fluorescent object emits its own light, so its brightness no longer depends on how it is illuminated.
 
 ## Why Is a Point Longer Than It Is Wide?
 
-Start with the ray diagram every optics course draws. Rays from a point source pass through a lens and meet at a point. Light is a wave, though, and a wave through a finite lens spreads around that point. The image of one tiny emitter, recorded through focus, is the point spread function (PSF), shown in Figure 1.
+Start with treating light as a bunch of rays. Rays from a point source pass through a lens and meet at the image. For a perfect lens all rays cross at the same point. However, light is a wave, and a wave spreads around that point. The image of one tiny emitter, recorded through focus, is the point spread function (PSF), shown in Figure 1.
 
-Double the numerical aperture, NA, and the spot becomes half as wide across. Along the optical axis it becomes a quarter as long. [2, 3] That asymmetry is the first clue that the lens does not treat the two directions alike.
+The size of the point is determined by the wavelength of the light, and the angle at which the rays converge (the numerical aperture, NA). Double the numerical aperture and the spot becomes half as wide across. Along the optical axis it becomes a quarter as long. [2, 3] That asymmetry is the first clue that the lens does not treat the lateral and the longitudinal direction alike.
+
+For resultion the size of the point is a good indicator. Lateral features smaller than this point will be difficult (or impossible to see), while larger structue should be visible. In the longitudinal direction the situation is more interesting, and teh longitudinal size of the point spread function does not indicate that we can see structure of that size.
 
 ![Ray diagrams and intensity PSFs for two aperture sizes](figures/01_psf.png)
 > Caption: **Figure 1.** Ray diagrams (left) and intensity PSFs (right) for NA = 0.1 and NA = 0.2. Doubling the NA halves the transverse width of the spot and quarters its extent along *z*.
@@ -59,22 +60,18 @@ Double the numerical aperture, NA, and the spot becomes half as wide across. Alo
 
 ## How Much of a Lens Do We Really Need?
 
-A point is a poor test object for the question of depth. Try a single sinusoidal pattern instead. Imagine a transparent block in which the density of fluorescent atoms varies smoothly from one bright band to the next, with the bands running through the whole block.
+Let;s first take as an object a single sinusoidal pattern. Imagine a transparent block in which the density of fluorescent atoms varies smoothly from one bright band to the next, with the bands running through the whole block. This object we image through our lens. Which parts of the lens does the image need in order to reproduce that modulation? It turns out that we can cover the lens except for two tiny holes which do all the work for thsi specific pattern.
 
-Which parts of the lens does the image need in order to reproduce that modulation? Cover the lens except for two tiny holes. It seems surprising that two holes should be enough, because each atom emits independently.
+Zoom in on one single atom. Light from it can reach a given screen position through either hole, and the two paths interfere to give fringes. A second atom sits elsewhere in the object. Its fringes have the same period but a different phase. Choose the displacement so that its pattern is shifted by half a fringe period, and turn both atoms on. Each atom contributes its own fringe pattern, and the screen receives the sum of the intensities. Where one pattern is bright, the other is dark. The total is flat (Figure 2). If we shift the second atom such that it its pattern is shifted by a full fringe period the intensities in the image add us to a brighter pattern. For every two holes in the lens aperture there is a pattern of fluorescent atoms such that the contributions from the individual atoms reinforce, or (the othr way round): for each sinusoidal object there are two points in the lens aperture that transmit the pattern.
 
-## Two Atoms and a Distant Star
-
-Zoom in on one atom. Light from it can reach a given screen position through either hole, and the two paths interfere to give fringes. A second atom sits elsewhere in the object. Its fringes have the same period but a different phase. Choose the displacement so that its pattern is shifted by half a fringe period, and turn both atoms on.
-
-The two atoms do not need a fixed phase relationship, because they emit independently. Each contributes its own fringe pattern, and the screen receives the sum of the intensities. Where one pattern is bright, the other is dark. The total is flat (Figure 2).
+Note that we speak about incoherent objects. The atoms do not need a fixed phase relationship, because they emit independently. Each contributes its own fringe pattern, and the screen receives the sum of the intensities. There is no inteference between the light emitted by the individual atoms. We can add the intensities.
 
 ![Two independent atoms and the sum of their fringe patterns](figures/02_two_atoms.gif)
 > Caption: **Figure 2.** Two independent emitters seen through two holes. A: the first atom's fringes. B: the second atom's fringes, shifted by half a period. C: the sum of the intensities. The animation runs from full fringes to a flat screen as the second pattern is added.
 > Alt text: Three panels. A and B show a magnified emitter, a pupil with two holes, a screen with horizontal fringes, and a line intensity profile. C shows the two emitters together; the summed screen is uniform in its final frame.
 > Source: Image by author.
 
-The same idea gave astronomers a way to measure stars. In 1920, on Mount Wilson, Michelson and Pease varied the separation of their light collectors until the fringes from a star disappeared. They inferred its angular diameter from that separation, and the star was Betelgeuse. [1]
+Maybe you recognize the ideas from an earlier post. The same idea behind incoherent imaging gave astronomers a way to measure stars. In 1920, on Mount Wilson, Michelson and Pease varied the separation of their light collectors until the fringes from a star disappeared. They inferred its angular diameter from that separation, and the star was Betelgeuse. [1]
 
 ## What Happens When We Slide Both Holes Sideways?
 
