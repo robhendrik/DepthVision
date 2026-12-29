@@ -128,7 +128,10 @@ Rotate the bands and keep each radial line. Include the opposite frequency for e
 > Alt text: A pupil with two holes on the left and a *K*ₓ–*K*ᶻ plot on the right. The plot shows the passband building up as the hole positions change, first at zero separation and then at larger separations.
 > Source: Image by author.
 
-With no tilt, even the longest vector has no longitudinal component. At the largest tilt, there is no room left for a baseline. Where is the best compromise? Find it without calculus:
+[add paragraph on missing cone?, maybe picture in case gif does not work]
+With no tilt, even the longest vector has no longitudinal component. 
+
+At the largest tilt, there is no room left for a baseline. Where is the best compromise? Find it without calculus:
 
 $$
 |K_z|_{\max\,\mathrm{at}\,u}=\frac{2k_0}{L^2}|u|(R-|u|).
@@ -142,24 +145,19 @@ $$
 
 Return to Figure 1 for the square. *K*ₓ depends on *B* alone, but *K*ᶻ depends on the product *Bu*. Double the pupil radius at fixed *L*, and *K*ₓ doubles while *K*ᶻ quadruples. Both *B* and *u* scale with *R*, so their product scales with *R*². That is where the square in NA² comes from.
 
-On equal scales the lobes are thin. The ratio of axial to transverse cutoffs is NA/4. At high NA the small-angle approximation breaks down, so use the full angular geometry instead of extrapolating these parabolas. Keep cutoff periods separate from PSF widths and from the precision of a depth estimate, because they are different quantities.
-
 ## What Would the Lens Make of This?
 
-Before we look at the result, we can predict it. Two sinusoids with the same period but different orientations sit at different points of the passband, so one can survive while the other disappears. At one orientation, the survival depends on the period, with coarse patterns passing and fine ones lost. Figure 6 tests both predictions on three sinusoids and then on a checkerboard, whose squares have structure both across and along the optical axis. Each row shows the object, its spectrum with the passband overlaid, and a calculated slice through the focus stack.
+Figure 6 shows the lens as a filter in action using three sinusoids and and a checkerboard, whose squares have structure both across and along the optical axis. Each row shows the object, its spectrum with the passband overlaid, and a calculated slice through the focus stack.
 
 ![Test patterns before and after widefield imaging](figures/06_filtered_patterns.png)
 > Caption: **Figure 6.** Top three rows: sinusoids of the same period at different orientations, and a pattern with a different period. Their survival depends on whether the spectral points fall inside the passband. Bottom row: a checkerboard with structure in both *x* and *z*. Its four spectral points sit inside the passband, so the squares survive in the focus stack.
 > Alt text: A grid of three columns. Left: object patterns (three sinusoids and a checkerboard). Middle: spectra in the *K*ₓ–*K*ᶻ plane with the passband outline. Right: focus-stack slices, where only some patterns survive.
 > Source: Image by author.
 
-The checkerboard also shows what the two-dimensional picture leaves out. Rotating the two-lobed support about the optical axis gives the three-dimensional passband. Frequencies that lie in a cone around the optical axis, where the longitudinal component dominates, fall outside every rotated lobe and never reach the image. This is the missing cone. [3, 4]
-
-What about seeing depth? Move an infinitely wide, uniformly fluorescent plane through focus. Can we tell whether it is in or out of focus? This plane has no transverse structure, only longitudinal content. At zero transverse frequency the passband contains only Kᶻ = 0, so the longitudinal content is not transmitted. Only the mean brightness survives, and that does not depend on focus. Changing focus therefore gives no information about where the plane is.
-
+What about seeing depth? Consider an infinitely wide, uniformly fluorescent plane. Can we tell whether it is in or out of focus? This plane has no transverse structure, only longitudinal content. At zero transverse frequency the passband contains only Kᶻ = 0, so the longitudinal content is not transmitted. Only the mean brightness survives, and that does not depend on focus. Changing focus therefore gives no information about where the plane is.
 ## But I Have Two Eyes
 
-Humans judge depth from the relative displacement of a feature in their two images, even when both images are sharp. We do not depend on the focal depth of a single lens. Consider two eyes on opposite sides of the centre line, each forming its own image.
+Humans judge depth from the relative displacement of a feature from their two eyes. We do not depend on the focal depth of a single lens. Consider two eyes on opposite sides of the centre line, each forming its own image.
 
 At one focus setting, each transverse frequency receives contributions from a vertical slice through its lobe. For a small pupil centred at *c*, that slice is narrow and centred near *K*ᶻ = −*K*ₓ*c*/*L*. Neither eye needs to scan focus.
 
@@ -174,11 +172,8 @@ The scale is small but not negligible. At 20 m, eyes 65 mm apart view the streak
 
 ## Back on the Slopes
 
-Return to the same bump. In direct sunlight, a change in slope changes the brightness of the snow and may cast a shadow. Under diffuse light, that contrast can nearly vanish. The trees and piste markers remain sharp.
+In direct sunlight, a change in slope changes the brightness of the snow and may cast a shadow. Under diffuse light, that contrast can nearly vanish. Depending on the illumination we do see lateral structure, and that lateral structure gives us the ability to see depth.
 
-The cloud changes the illumination, not the optical filter. Shading reveals shape, and visible texture gives the eyes features to match. The lens experiment shows why changing focus cannot recover the position of an ideal uniform plane. Neither the lens nor its focus can supply what the surface does not show.
-
-I could see the snow all along. What I couldn't see was its shape.
 
 ## References
 
