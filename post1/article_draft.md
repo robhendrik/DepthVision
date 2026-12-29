@@ -1,7 +1,7 @@
 <!--
 ARTICLE — MEDIUM PUBLISHING METADATA (not article prose)
-Status: DRAFT — HUMAN REVIEW / not approved / not published
-Revision: 2026-12-21 — first full prose draft from revised outline (article_outline_revised.md)
+Status: DRAFT v2 — HUMAN REVIEW / not approved / not published
+Revision: 2026-12-29 — author comments incorporated; Figure 6 replaced (Siemens star removed, checkerboard added)
 
 Medium title: The Math Behind Seeing Depth
 Medium subtitle: How viewing a lens as a spatial frequency filter reveals why we need transverse structure to resolve depth
@@ -19,13 +19,16 @@ Canonical URL: [leave blank unless an earlier original is the canonical source]
 Featured image: figures/feature_slope.jpg
 Featured-image caption: A ski slope under diffuse illumination.
 Featured-image alt text: A ski slope under flat, cloudy light. Trees and piste markers are sharp; the snow shows no visible shading.
-Featured-image source: Photograph by author (per outline). FILE NOT YET PRESENT in figures/ — must be supplied before this package is ready.
+Featured-image source: Photograph by author. FILE NOT YET PRESENT in figures/ — must be supplied before this package is ready.
 Suggested excerpt: On a cloudy day the snow loses its shape before it loses its brightness. A simple lens model shows why changing focus cannot bring the bumps back.
 
 Open items for the author (not for publication):
 - feature_slope.jpg is referenced but missing from figures/.
+- Feature photo shows a ski slope; the text now describes snowboarding in the Austrian Alps. Confirm which is correct and align the caption.
+- "Maybe you recognize the ideas from an earlier post": confirm the earlier post and link it, or remove the sentence.
 - Reference 1 second link (ApJ 1921) and references 3 and 4 need source verification.
 - Figure 2 caption describes the final frame of the animation; confirm wording after review.
+- Figure 6 was regenerated (checkerboard in row 4). Check the caption against the final render.
 - Notation: K_x and K_z are written as italic Kₓ and Kᶻ in prose; Unicode has no subscript z. Confirm convention.
 - MathText rendering of display blocks is not yet tested with the actual importer.
 -->
@@ -33,23 +36,26 @@ Open items for the author (not for publication):
 # The Math Behind Seeing Depth
 ### How viewing a lens as a spatial frequency filter reveals why we need transverse structure to resolve depth
 
-![A ski slope under diffuse illumination](figures/feature_slope.jpg)
-> Caption: A ski slope under diffuse illumination.
-> Alt text: A ski slope under flat, cloudy light. Trees and piste markers are sharp, but the snow shows no visible shading.
-> Source: Photograph by author.
+![A ski slope under diffuse illumination](figures/feature.jpg)
+> Caption: A snowy mountain landscape with good visibility.
+> Alt text: A snowy mountain landscape with good visibility.
+> Source: [Stock photo](https://pxhere.com/en/photo/1267425?utm_content=shareClip&utm_medium=referral&utm_source=pxhere)
 
 ## Where Did the Bumps Go?
 
-Last December i was snowboarding in the Austrian Alps. Good snow, but not so much sunshine. I had the experience many skiers have: at a certain moment he depth perception disappears, and while the snow i  perfectly visible you lose the ability to estimate distances. This reminded me of the interesting properties of imaging a 3d shape with a lens. So, what can a single lens can reveal about the shape of a surface. When can we see the depth, and when not?
+Last December I was snowboarding in the Austrian Alps. The snow was good, but there was little sunshine. I had an experience many skiers and snowboarders know: at a certain moment the depth perception disappears. The snow is still perfectly visible, but you lose the ability to judge distances on it.
 
-Human depth vision depends to a large extend on seeing with two eyes, so the effect for one lens does not completely describe what happens on a ski slope. The fact that certain depth information is fundamenallu inaccessible remains valid however, and one should understand the single lens case before exploring the more complex binocular system.
+It reminded me of what a lens does when it images a three-dimensional shape. What can a single lens reveal about the shape of a surface? When can we see depth, and when can we not?
+
+Human depth vision depends to a large extent on seeing with two eyes, so a single lens does not completely describe what happens on a ski slope. The fact that some depth information is fundamentally inaccessible to one lens remains valid, though. We should understand the single-lens case before exploring the more complex binocular system.
+
 ## Why Is a Point Longer Than It Is Wide?
 
-Start with treating light as a bunch of rays. Rays from a point source pass through a lens and meet at the image. For a perfect lens all rays cross at the same point. However, light is a wave, and a wave spreads around that point. The image of one tiny emitter, recorded through focus, is the point spread function (PSF), shown in Figure 1.
+Start by treating light as a bunch of rays. Rays from a point source pass through a lens and meet at the image. For a perfect lens all rays cross at the same point. Light is a wave, however, and a wave spreads around that point. The image of one tiny emitter, recorded through focus, is the point spread function (PSF), shown in Figure 1.
 
-The size of the point is determined by the wavelength of the light, and the angle at which the rays converge (the numerical aperture, NA). Double the numerical aperture and the spot becomes half as wide across. Along the optical axis it becomes a quarter as long. [2, 3] That asymmetry is the first clue that the lens does not treat the lateral and the longitudinal direction alike.
+The size of the spot is set by the wavelength of the light and by the angle at which the rays converge, the numerical aperture (NA). Double the numerical aperture and the spot becomes half as wide across. Along the optical axis it becomes a quarter as long. [2, 3] That asymmetry is the first clue that the lens does not treat the lateral and the longitudinal direction alike.
 
-For resultion the size of the point is a good indicator. Lateral features smaller than this point will be difficult (or impossible to see), while larger structue should be visible. In the longitudinal direction the situation is more interesting, and teh longitudinal size of the point spread function does not indicate that we can see structure of that size.
+For resolution, the size of the spot is a good indicator. Lateral features smaller than the spot will be difficult or impossible to see, while larger structure should be visible. In the longitudinal direction the situation is more interesting. The longitudinal size of the point spread function does not tell us whether we can see structure of that size.
 
 ![Ray diagrams and intensity PSFs for two aperture sizes](figures/01_psf.png)
 > Caption: **Figure 1.** Ray diagrams (left) and intensity PSFs (right) for NA = 0.1 and NA = 0.2. Doubling the NA halves the transverse width of the spot and quarters its extent along *z*.
@@ -58,22 +64,22 @@ For resultion the size of the point is a good indicator. Lateral features smalle
 
 ## How Much of a Lens Do We Really Need?
 
-Let;s first take as an object a single sinusoidal pattern. Imagine a transparent block in which the density of fluorescent atoms varies smoothly from one bright band to the next, with the bands running through the whole block. This object we image through our lens. Which parts of the lens does the image need in order to reproduce that modulation? It turns out that we can cover the lens except for two tiny holes which do all the work for thsi specific pattern.
+Let's first take a single sinusoidal pattern as the object. Imagine a transparent block in which the density of fluorescent atoms varies smoothly from one bright band to the next, with the bands running through the whole block. We image this object through our lens. Which parts of the lens does the image need in order to reproduce that modulation? It turns out that we can cover the lens except for two tiny holes, and those two holes do all the work for this specific pattern.
 
-Zoom in on one single atom. Light from it can reach a given screen position through either hole, and the two paths interfere to give fringes. A second atom sits elsewhere in the object. Its fringes have the same period but a different phase. Choose the displacement so that its pattern is shifted by half a fringe period, and turn both atoms on. Each atom contributes its own fringe pattern, and the screen receives the sum of the intensities. Where one pattern is bright, the other is dark. The total is flat (Figure 2). If we shift the second atom such that it its pattern is shifted by a full fringe period the intensities in the image add us to a brighter pattern. For every two holes in the lens aperture there is a pattern of fluorescent atoms such that the contributions from the individual atoms reinforce, or (the othr way round): for each sinusoidal object there are two points in the lens aperture that transmit the pattern.
+Look at one atom. Light from it can reach a given screen position through either hole, and the two paths interfere to give fringes. A second atom sits elsewhere in the object. Its fringes have the same period but a different phase. Choose the displacement so that its pattern is shifted by half a fringe period, and turn both atoms on. Where one pattern is bright, the other is dark, so the total is flat (Figure 2). If we shift the second atom by a full fringe period instead, the two patterns add up to a brighter pattern. For every pair of holes in the lens aperture there is a pattern of atoms whose contributions reinforce, and the other way round: for each sinusoidal object there is a pair of points in the aperture that transmits it.
 
-Note that we speak about incoherent objects. The atoms do not need a fixed phase relationship, because they emit independently. Each contributes its own fringe pattern, and the screen receives the sum of the intensities. There is no inteference between the light emitted by the individual atoms. We can add the intensities.
+We are speaking about incoherent objects. The atoms have no fixed phase relationship, because they emit independently. There is no interference between the light emitted by different atoms, so the screen receives the sum of the intensities.
 
 ![Two independent atoms and the sum of their fringe patterns](figures/02_two_atoms.gif)
 > Caption: **Figure 2.** Two independent emitters seen through two holes. A: the first atom's fringes. B: the second atom's fringes, shifted by half a period. C: the sum of the intensities. The animation runs from full fringes to a flat screen as the second pattern is added.
 > Alt text: Three panels. A and B show a magnified emitter, a pupil with two holes, a screen with horizontal fringes, and a line intensity profile. C shows the two emitters together; the summed screen is uniform in its final frame.
 > Source: Image by author.
 
-Maybe you recognize the ideas from an earlier post. The same idea behind incoherent imaging gave astronomers a way to measure stars. In 1920, on Mount Wilson, Michelson and Pease varied the separation of their light collectors until the fringes from a star disappeared. They inferred its angular diameter from that separation, and the star was Betelgeuse. [1]
+Perhaps you recognize the idea from astronomy. The same principle, applied to incoherent light from a star, gave astronomers a way to measure stellar diameters. In 1920, on Mount Wilson, Michelson and Pease varied the separation of their light collectors until the fringes from a star disappeared. They inferred the star's angular diameter from that separation, and the star was Betelgeuse. [1]
 
-## What Happens When We Slide Both Holes Sideways?
+## What Happens For a Tilted Pattern?
 
-Return to the continuous fluorescent pattern. Take bands parallel to the optical axis and a centred pair of holes, and choose the hole separation to match the band spacing. The contributions from different depths reinforce one another.
+Return to the continuous, sinusoidal fluorescent pattern. If the bands are parallel to the optical axis, we can choose two holes with a separation that matches the band spacing. The contributions from different depths reinforce one another. These holes are centred on the optical axis (Figure 3A).
 
 Now shift both holes sideways together. The fringe spacing stays the same, but the contributions from successive depths shift relative to each other, and the modulation washes out (Figure 3B). Tilt the bands by the right amount, and the modulation returns (Figure 3C).
 
@@ -82,40 +88,28 @@ Now shift both holes sideways together. The fringe spacing stays the same, but t
 > Alt text: Three rows, each showing a band pattern, a pupil with two marked holes, a screen, and an intensity profile. A shows a strong oscillating profile, B a flat one, and C an oscillating profile again with the bands tilted.
 > Source: Image by author.
 
-Read Figure 3 backwards. The band spacing tells us how far apart the holes must be, and the tilt tells us where the midpoint must go. Call the separation *B* and the midpoint offset *u*. The pupil is a distance *L* away, and *k*₀ = 2π/*λ* is the wavenumber in air. For a pattern with phase *K*ₓ*x* + *K*ᶻ*z*, the matching pair satisfies
+In Figure 3 the band spacing tells us how far apart the holes must be, and the tilt tells us where the midpoint must go. Call the separation *B* and the midpoint offset *u*. The pupil is a distance *L* away, and *k*₀ = 2π/*λ* is the wavenumber in air. For a pattern with phase *K*ₓ*x* + *K*ᶻ*z*, the matching pair satisfies
 
 $$
 K_x=k_0\frac{B}{L},\qquad K_z=-k_0\frac{Bu}{L^2}.
 $$
 
-> **Optional sidebar: Where do the two equations come from?**
->
-> Take *x* across the object and *z* towards the lens. For an emitter at (*x*, *z*), the distances to the holes at *u* ± *B*/2 are approximately *L* − *z* + (*u* ± *B*/2 − *x*)²/[2(*L* − *z*)].
->
-> Subtract the two distances. The difference is *B*(*u* − *x*)/(*L* − *z*). The lens compensates the reference difference *Bu*/*L*.
->
-> Multiply the remainder by *k*₀ and keep only terms linear in *x* and *z*. The phase left over is −*k*₀*Bx*/*L* + *k*₀*Buz*/*L*². Matching it to the negative of the pattern phase gives the two equations above.
-
-## The Light Gets Through. The Pattern Doesn't.
-
-Reverse the question. Given a pattern, where must the two holes be? The same two equations give the answer:
+Or the other way round
 
 $$
 B=\frac{L K_x}{k_0},\qquad u=-L\frac{K_z}{K_x}.
 $$
 
-For a nonzero transverse frequency in this two-dimensional model, the pair is unique apart from exchanging the holes. Now open the full lens. Every possible pair contributes. But the pair we need may not lie inside the lens.
-
-Increase the transverse frequency at fixed tilt. The midpoint stays put while the holes move apart. Once one hole would have to sit outside the aperture, the lens can no longer transmit that modulation (Figure 4).
+For a given modulation in the object (a spacing and a tilt), there is a unique pair of holes in this two-dimensional model. Now open the full lens. The modulation reaches the image if its pair of holes lies within the aperture. Once one hole would have to sit outside the aperture, the lens can no longer transmit that modulation (Figure 4).
 
 ![Required pupil locations at increasing spatial frequency](figures/04_spatial_filter.gif)
 > Caption: **Figure 4.** Finer bands require a wider separation. The orange marks show the pair needed within the open lens. Once the required pair no longer fits, the screen still lights up, but the bands disappear.
 > Alt text: Three panels per frame: a tilted band pattern, a pupil with two marked holes, and a screen with an intensity profile. In the frame shown, the required pair fits and the screen shows bands.
 > Source: Image by author.
 
-Any brightness distribution can be built from sinusoids, and the lens now gives a test for each one. The lens is a spatial frequency filter.
+> **The lens acts as a spatial frequency filter.**
 
-## How Far Can We Go in Each Direction?
+## Can We Draw the Spatial Filter?
 
 Draw the spatial frequency vector perpendicular to the bands. Let *θ* be the angle of the bands from the optical axis, so *K*ₓ = *K* cos *θ* and *K*ᶻ = −*K* sin *θ*. Fix the angle and increase *K*. The required pair moves outward along a radial line until it no longer fits in a pupil of radius *R*. With NA ≃ *R*/*L*, the required offset is |*u*| = *L*|tan *θ*|, and the largest separation that still fits is *B*max = 2(*R* − |*u*|).
 
@@ -140,7 +134,7 @@ $$
 |K_z|_{\max\,\mathrm{at}\,u}=\frac{2k_0}{L^2}|u|(R-|u|).
 $$
 
-The two factors, |*u*| and *R* − |*u*|, sum to *R*. Their product is greatest when each equals *R*/2. At that point *B* = *R*, not the full diameter 2*R*. The result is the second reveal. The finest longitudinal period the lens can transmit occurs at half the transverse cutoff. Neither the coarsest nor the finest transverse structure gets us there.
+The two factors, |*u*| and *R* − |*u*|, sum to *R*. Their product is greatest when each equals *R*/2. At that point *B* = *R*, not the full diameter 2*R*. This is the second reveal. The finest longitudinal period the lens can transmit occurs at half the transverse cutoff. Neither the coarsest nor the finest transverse structure gets us there.
 
 $$
 K_{x,\mathrm{opt}}=k_0\mathrm{NA},\qquad K_{x,\max}=2k_0\mathrm{NA},\qquad |K_z|_{\max}=\frac{1}{2}k_0\mathrm{NA}^2.
@@ -152,24 +146,20 @@ On equal scales the lobes are thin. The ratio of axial to transverse cutoffs is 
 
 ## What Would the Lens Make of This?
 
-Predict the result before showing it. Compare patterns of the same period at different orientations, then patterns of different periods at the same orientation. Finish with a Siemens star in the *x*–*z* plane. Figure 6 shows the object, its spectrum with the passband overlaid, and a calculated slice through the focus stack.
+Before we look at the result, we can predict it. Two sinusoids with the same period but different orientations sit at different points of the passband, so one can survive while the other disappears. At one orientation, the survival depends on the period, with coarse patterns passing and fine ones lost. Figure 6 tests both predictions on three sinusoids and then on a checkerboard, whose squares have structure both across and along the optical axis. Each row shows the object, its spectrum with the passband overlaid, and a calculated slice through the focus stack.
 
 ![Test patterns before and after widefield imaging](figures/06_filtered_patterns.png)
-> Caption: **Figure 6.** The same spacing can survive in one orientation and disappear in another. The right-hand column shows a slice through a stack of images taken at different focus settings. On the star, look for detail that disappears even where neighbouring spokes are still easy to distinguish.
-> Alt text: A grid of three columns. Left: object patterns (sinusoids at several orientations and a Siemens star). Middle: spectra in the *K*ₓ–*K*ᶻ plane with the passband outline. Right: focus-stack slices, where only some orientations survive.
+> Caption: **Figure 6.** Top three rows: sinusoids of the same period at different orientations, and a pattern with a different period. Their survival depends on whether the spectral points fall inside the passband. Bottom row: a checkerboard with structure in both *x* and *z*. Its four spectral points sit inside the passband, so the squares survive in the focus stack.
+> Alt text: A grid of three columns. Left: object patterns (three sinusoids and a checkerboard). Middle: spectra in the *K*ₓ–*K*ᶻ plane with the passband outline. Right: focus-stack slices, where only some patterns survive.
 > Source: Image by author.
 
-The missing cone explains the rest. Rotating the two-lobed support about the optical axis in three dimensions shows which spatial frequencies never reach the image. [3, 4]
+The checkerboard also shows what the two-dimensional picture leaves out. Rotating the two-lobed support about the optical axis gives the three-dimensional passband. Frequencies that lie in a cone around the optical axis, where the longitudinal component dominates, fall outside every rotated lobe and never reach the image. This is the missing cone. [3, 4]
 
-## Could We Locate a Featureless Plane?
-
-Return to the opening question. Move an infinitely wide, uniformly fluorescent plane through focus. Each point of the plane spreads differently, but neighbouring points fill in what each one loses. In the ideal model the image stays uniform at the same brightness at every focus setting. Changing focus therefore gives no information about where the plane is.
+What about seeing depth? Move an infinitely wide, uniformly fluorescent plane through focus. Can we tell whether it is in or out of focus? This plane has no transverse structure, only longitudinal content. At zero transverse frequency the passband contains only Kᶻ = 0, so the longitudinal content is not transmitted. Only the mean brightness survives, and that does not depend on focus. Changing focus therefore gives no information about where the plane is.
 
 ## But I Have Two Eyes
 
-The obvious objection is that I do not ski down a mountain by bringing one bump after another into focus. Two eyes judge depth from the relative displacement of a feature in their images, even when both images are sharp.
-
-Recall Figure 3. Michelson and Pease changed the separation of the holes, and we slid both holes together. Now slide the whole pupil, carrying every pair with it. The two eyes sit on opposite sides of the centre line, so their pupils are displaced in opposite directions. Each eye forms its own image.
+Humans judge depth from the relative displacement of a feature in their two images, even when both images are sharp. We do not depend on the focal depth of a single lens. Consider two eyes on opposite sides of the centre line, each forming its own image.
 
 At one focus setting, each transverse frequency receives contributions from a vertical slice through its lobe. For a small pupil centred at *c*, that slice is narrow and centred near *K*ᶻ = −*K*ₓ*c*/*L*. Neither eye needs to scan focus.
 
@@ -181,8 +171,6 @@ Picture a streak on a thin surface. At a given *K*ₓ, its spectrum extends alon
 > Source: Image by author.
 
 The scale is small but not negligible. At 20 m, eyes 65 mm apart view the streak from directions about 3.25 milliradians apart. A 3 mm pupil spans only 0.15 milliradians. A change in depth can shift the two images noticeably relative to one another while barely changing the blur in either.
-
-Pick one feature to follow. A dark streak across the snow appears in slightly different positions in the two images. Remove the streak, the shading and every visible edge. Which point in one image corresponds to which point in the other? The lens gives the answer in one sentence: we no longer need to change focus to judge depth, but we still need something to match.
 
 ## Back on the Slopes
 
