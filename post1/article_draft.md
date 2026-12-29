@@ -40,11 +40,9 @@ Open items for the author (not for publication):
 
 ## Where Did the Bumps Go?
 
-Last December i was snowboarding in the Austrian Alps. Good snow, but not so much sunshine. I had the experience many skiers have: at a certain moment he depth perception disappears, and while the snow i  perfectly visible you lose the ability to estimate distances. This reminded me of the math behind this effect, which is already visible for one lens. So, in this post we ask what can a single lens can reveal about the shape of a surface. When can we see this shape, and when not?
+Last December i was snowboarding in the Austrian Alps. Good snow, but not so much sunshine. I had the experience many skiers have: at a certain moment he depth perception disappears, and while the snow i  perfectly visible you lose the ability to estimate distances. This reminded me of the interesting properties of imaging a 3d shape with a lens. So, what can a single lens can reveal about the shape of a surface. When can we see the depth, and when not?
 
 Human depth vision depends to a large extend on seeing with two eyes, so the effect for one lens does not completely describe what happens on a ski slope. The fact that certain depth information is fundamenallu inaccessible remains valid however, and one should understand the single lens case before exploring the more complex binocular system.
-
-
 ## Why Is a Point Longer Than It Is Wide?
 
 Start with treating light as a bunch of rays. Rays from a point source pass through a lens and meet at the image. For a perfect lens all rays cross at the same point. However, light is a wave, and a wave spreads around that point. The image of one tiny emitter, recorded through focus, is the point spread function (PSF), shown in Figure 1.
