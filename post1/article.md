@@ -38,6 +38,11 @@ Open items for the author (not for publication):
 > Alt text: A snowy mountain landscape with good visibility.
 > Source: [Stock photo](https://pxhere.com/en/photo/1267425?utm_content=shareClip&utm_medium=referral&utm_source=pxhere)
 
+![](figures/Feature2.jpg)
+
+Caption: A ski slope with good visibility. Once the ski gets cloudy depth perception will decrease.
+> Alt text: A ski slope with good visibility.
+Source: Photo by Maksim Shutov on Unsplash
 ## Where Did the Bumps Go?
 
 Last December, I was snowboarding in the Austrian Alps. The snow was good, but there was little sunshine. I had an experience many skiers and snowboarders have: at a certain moment, the depth perception disappears. The snow is still perfectly visible, but you lose the ability to judge distances on it.
